@@ -1,0 +1,200 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>UI Ruler · Install & try</title>
+<style>
+body{background:#f2f5fa;color:#162543;font:16px/1.8 system-ui;margin:8vh auto;width:min(90%,760px)}
+main{background:white;padding:36px;border-radius:20px}
+h1{margin:0} p{color:#475773}a,button{display:inline-block;border:0;background:#204fcc;padding:10px 20px;color:white;text-decoration:none;border-radius:10px;font:600 16px/1.8 system-ui;cursor:pointer}
+button{background:#e6edff;color:#204fcc}section{display:flex;gap:24px;flex-wrap:wrap}
+.key{display:flex;gap:8px;flex-wrap:wrap;font:600 13px system-ui}
+.key span{padding:5px 10px;border-radius:6px;color:#344764;background:#eaeef2}
+.key span:nth-child(2){color:#774181;background:#f2eaf3}
+.key span:nth-child(3){color:#00675f;background:#e5f0ef}
+.key span:nth-child(4){color:#275e92;background:#e9eff5}
+.key span:nth-child(5){color:#a53d24;background:#f6ece9}
+.key span:nth-child(6){color:#8c5200;background:#f4eee5}
+</style>
+<main><button id="lang" style="float:right" onclick="switchLang()">中文</button><h1>UI Ruler</h1>
+<p>Load this folder as an unpacked extension in Chrome or Edge. Press Alt + Shift + U to switch it on or off. If the shortcut is taken, assign one in the extension shortcut settings.</p>
+<section><a href="BOOKMARK">UI Ruler</a><button onclick="document.querySelector('a').click()">Try it here</button></section>
+<h3>Measure a page</h3>
+<p>For a bookmarklet, drag UI Ruler to your bookmarks bar. Click it on any supported page. Press H for controls, E for English or Chinese, and Esc to exit.</p>
+<p>Toggle sizes with D, distances with S and layout with L. Dashed outlines show Flex direction or Grid columns × rows and the CSS gap. Distances measure the space between element borders in CSS pixels.</p>
+<p>Press A to inspect an element. Click two elements to compare, U to select a parent or G for its children. H locks the annotations for a screenshot. Press H again to resume.</p>
+<div class="key"><span>Box</span><span>Text</span><span>Control</span><span>Media</span><span>Horizontal</span><span>Vertical</span></div></main><style>
+body{width:min(94%,1160px);margin:40px auto 80px}
+main{max-width:688px;margin:auto}
+.demo{font:14px/1.5 system-ui;color:#142d45}
+.demo *{box-sizing:border-box}
+.demo header,.demo footer,.bar,.split{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.demo header{margin:36px 0 18px}
+.demo button,.demo select,.demo input{font:inherit;color:inherit;background:white;border:1px solid #d9e2ed;border-radius:8px;padding:8px 12px;min-width:0}
+.demo button.primary{background:#204fcc;color:white;border-color:transparent}
+.demo h2,.demo h3{margin:0}
+.shell{display:grid;grid-template-columns:184px 1fr;border-radius:18px;overflow:hidden;background:#f7f9fc;border:1px solid #dce4ef}
+.rail{background:#142e43;color:#d7e2ed;padding:24px 14px;display:flex;flex-direction:column;gap:8px}
+.rail strong{color:white;font-size:16px;margin:0 12px 24px}
+.rail span{padding:10px 12px;border-radius:7px}
+.rail span:first-of-type{background:#285266;color:#8ff2d7}
+.workspace{padding:24px;display:grid;gap:20px;min-width:0}
+.cards,.lower{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards article,.panel{background:white;border:1px solid #dfe6ef;border-radius:12px;padding:18px;min-width:0}
+.cards article{display:grid;gap:10px}
+.cards strong{font-size:26px;letter-spacing:-.8px}
+.demo small{color:#65768c;font-size:12px}
+.demo em{font:600 12px system-ui;color:#087656;background:#def7ee;padding:4px 8px;border-radius:20px;white-space:nowrap}
+.demo em.wait{color:#946215;background:#fff2d7}
+.lower{grid-template-columns:2fr 1fr}
+.demo table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}
+.demo td,.demo th{padding:14px 6px;border-bottom:1px solid #edf1f5}
+.demo th{color:#62748a;font-weight:500}
+.demo progress{accent-color:#2f66dc;width:74px}
+.demo form,.demo label{display:grid;gap:8px}
+.demo form{gap:14px}
+.demo footer{margin-top:16px}
+.demo input[type=checkbox]{accent-color:#204fcc}
+@media(max-width:1050px){.shell,.lower{grid-template-columns:1fr}.rail{flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}.rail strong{margin:0 10px}}
+@media(max-width:630px){.cards{grid-template-columns:1fr}.workspace{padding:10px}.demo .panel{padding:12px}.demo td,.demo th{padding:10px 2px}.demo progress{width:44px}.demo table{font-size:11px}main{padding:20px}.demo em{padding:3px 5px}}
+</style>
+<div class="demo">
+<header><h2>Dashboard playground</h2><button class="primary" onclick="document.querySelector('a').click()">Measure page</button></header>
+<div class="shell">
+<div class="rail"><strong>◈ North Studio</strong><span>Overview</span><span>My tasks</span><span>Team</span><span>Archive</span></div>
+<div class="workspace">
+<div class="bar"><h2>Workspace</h2><select aria-label="Period" onchange="period(this.value)"><option>Last 7 days</option><option>Last 30 days</option></select></div>
+<div class="cards">
+<article>Delivered<div class="split"><strong>128</strong><em>↑ 12%</em></div><small>Design and engineering</small></article>
+<article>On time<div class="split"><strong>94.6%</strong><em>↑ 3.2%</em></div><small>Compared with last period</small></article>
+<article>Review<div class="split"><strong id="count">8</strong><em class="wait">Pending</em></div><small>Includes new projects</small></article>
+</div>
+<div class="lower">
+<div class="panel"><div class="bar"><h3>Project progress</h3><input type="search" placeholder="Search projects" aria-label="Search projects" oninput="filterRows(this.value)" size="16"></div>
+<table><thead><tr><th>Project</th><th>Owner</th><th>Progress</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Mobile home</td><td>Lin</td><td><progress value="85" max="100"></progress></td><td><em>Active</em></td></tr>
+<tr><td>Order details</td><td>Xu</td><td><progress value="62" max="100"></progress></td><td><em class="wait">Review</em></td></tr>
+<tr><td>Analytics</td><td>Zhou</td><td><progress value="45" max="100"></progress></td><td><em>Active</em></td></tr>
+<tr><td>UI library</td><td>Lin</td><td><progress value="95" max="100"></progress></td><td><em class="wait">Review</em></td></tr>
+</tbody></table>
+<footer><small id="total">4 projects</small><button onclick="sortRows()">Sort by progress ↕</button></footer></div>
+<form class="panel"><h3>New project</h3>
+<label>Project<input name="project" required maxlength="14" placeholder="Project name"></label>
+<label>Owner<select name="owner"><option>Lin</option><option>Xu</option><option>Zhou</option></select></label>
+<div><input type="checkbox" id="review" checked> <label for="review" style="display:inline">Queue for review</label></div>
+<button class="primary">Add project</button></form>
+</div></div></div></div>
+<script>
+const words = new Map(Object.entries({
+  "UI Ruler · Install & try": "UI 标尺 · 安装与试用",
+  "UI Ruler": "UI 标尺",
+  "Load this folder as an unpacked extension in Chrome or Edge. Press Alt + Shift + U to switch it on or off. If the shortcut is taken, assign one in the extension shortcut settings.": "在 Chrome 或 Edge 的扩展管理页开启开发者模式，加载已解压的扩展程序并选择本目录。按 Alt + Shift + U 开关标尺。若快捷键冲突，可在扩展快捷键设置中重新分配。",
+  "Try it here": "在这里试用",
+  "Measure a page": "试一试",
+  "For a bookmarklet, drag UI Ruler to your bookmarks bar. Click it on any supported page. Press H for controls, E for English or Chinese, and Esc to exit.": "也可以把「UI 标尺」拖到书签栏，在支持的页面上点击启用。按 H 显示工具栏，E 切换中英文，Esc 退出。",
+  "Toggle sizes with D, distances with S and layout with L. Dashed outlines show Flex direction or Grid columns × rows and the CSS gap. Distances measure the space between element borders in CSS pixels.": "D 开关尺寸，S 开关间距，L 开关布局。虚线标出 Flex 方向或 Grid 列数 × 行数以及 CSS gap。实际间距按元素边框之间的 CSS 像素计算。",
+  "Press A to inspect an element. Click two elements to compare, U to select a parent or G for its children. H locks the annotations for a screenshot. Press H again to resume.": "按 A 进入单选模式，依次点两个元素对比。U 选择父级，G 查看直接子元素。按 H 固定标注截图，再按 H 恢复。",
+  "Dashboard playground": "复杂布局试用",
+  "Measure page": "标注整个页面",
+  "◈ North Studio": "◈　北辰设计",
+  "Overview": "项目总览",
+  "My tasks": "我的任务",
+  "Team": "团队成员",
+  "Archive": "归档记录",
+  "Workspace": "工作台",
+  "Period": "统计周期",
+  "Last 7 days": "最近 7 天",
+  "Last 30 days": "最近 30 天",
+  "Delivered": "交付任务",
+  "Design and engineering": "含设计与开发任务",
+  "On time": "按时交付率",
+  "Compared with last period": "较上一周期",
+  "Review": "待评审",
+  "Pending": "待处理",
+  "Includes new projects": "包含本周新增项目",
+  "Project progress": "项目进度",
+  "Search projects": "搜索项目",
+  "Project": "项目名称",
+  "Owner": "负责人",
+  "Progress": "完成度",
+  "Status": "状态",
+  "Mobile home": "移动端首页",
+  "Lin": "林夏",
+  "Active": "进行中",
+  "Order details": "订单详情",
+  "Xu": "许青",
+  "Analytics": "数据看板",
+  "Zhou": "周宁",
+  "UI library": "组件库更新",
+  "4 projects": "共 4 个项目",
+  "Sort by progress ↕": "按进度排序 ↕",
+  "New project": "新建项目",
+  "Project name": "输入项目名称",
+  "Queue for review": "加入评审队列",
+  "Add project": "添加到列表",
+  "Box": "容器",
+  "Text": "文字",
+  "Control": "控件",
+  "Media": "媒体",
+  "Horizontal": "水平间距",
+  "Vertical": "垂直间距"
+}))
+const english = new Map(Array.from(words,([en,cn])=>[cn,en]))
+let zh = false
+function translate(value) {
+  return (zh?words:english).get(value) || value
+}
+function switchLang() {
+  zh = !zh
+  document.documentElement.lang = zh?'zh-CN':'en'
+  const walker = document.createTreeWalker(document,NodeFilter.SHOW_TEXT)
+  while (walker.nextNode()) {
+    const n = walker.currentNode
+    if (n.parentElement.matches('script,style,#lang,[data-user]')) continue
+    const value = n.data.trim()
+    if (value && value!==translate(value)) n.data=n.data.replace(value,translate(value))
+  }
+  for (const attr of ['placeholder','aria-label']) {
+    for (const el of document.querySelectorAll('['+attr+']')) el.setAttribute(attr,translate(el.getAttribute(attr)))
+  }
+  document.querySelector('#lang').textContent=zh?'English':'中文'
+  window['ui-ruler.stop.lang']=zh?'zh':'en'
+  filterRows(search.value)
+}
+
+const tbody=document.querySelector('tbody'),search=document.querySelector('[type=search]')
+function filterRows(q){
+  for(const row of tbody.rows)row.hidden=!row.cells[0].textContent.includes(q)
+  const count=tbody.querySelectorAll('tr:not([hidden])').length
+  document.querySelector('#total').textContent=zh?'共 '+count+' 个项目':count+(count===1?' project':' projects')
+}
+let direction=1
+function sortRows(){
+  direction*=-1
+  tbody.append(...Array.from(tbody.rows).sort((a,b)=>direction*(a.querySelector('progress').value-b.querySelector('progress').value)))
+}
+function period(value){
+  const long=value.includes('30'),metrics=document.querySelectorAll('.cards strong')
+  metrics[0].textContent=long?'486':'128'
+  metrics[1].textContent=long?'96.2%':'94.6%'
+}
+document.querySelector('form').onsubmit=e=>{
+  e.preventDefault()
+  const f=e.target.elements,row=tbody.insertRow()
+  const cell=row.insertCell()
+  cell.dataset.user=''
+  cell.textContent=f.project.value
+  row.insertCell().textContent=f.owner.value
+  const progress=document.createElement('progress')
+  progress.max=100
+  progress.value=0
+  row.insertCell().append(progress)
+  const state=document.createElement('em')
+  state.textContent=translate(f.review.checked?'Review':'Active')
+  if(f.review.checked){
+    state.className='wait'
+    document.querySelector('#count').textContent++
+  }
+  row.insertCell().append(state)
+  f.project.value=search.value=''
+  filterRows('')
+}
+</script></html>

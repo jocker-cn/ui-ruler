@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "UI Ruler",
+  "version": "1.1.0",
+  "description": "Inspect sizes, gaps and CSS layouts with screenshot-ready overlays. Press H for controls or E for English / 中文.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Toggle UI Ruler · Alt+Shift+U"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+U"
+      }
+    }
+  }
+}
