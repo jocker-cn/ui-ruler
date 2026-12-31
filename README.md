@@ -16,6 +16,8 @@ For a quick demo, open [index.html](index.html) locally and click **Try it here*
 
 ## Controls
 
+Drag the dotted handle to move the toolbar. Use − and + to resize it from 70% to 150%, or click the percentage to restore the original size and position. The chevron collapses the toolbar to a movable handle. The extension remembers size and position locally.
+
 The toolbar starts hidden for screenshots. Press **H** to show it. Press **E** to switch between English and Chinese. The extension remembers the language locally.
 
 | Key | Action |
@@ -48,6 +50,8 @@ The extension uses activeTab and scripting for on-demand injection and storage f
 Load the repository root as an unpacked extension. Edit `ruler.js` or `demo.template.html`, then run `node build.mjs` to rebuild the standalone demo. No package installation is required.
 
 ## 中文说明
+
+拖动左侧点阵手柄移动工具栏，点击 − 和 + 缩放，点击百分比恢复默认大小和位置。点击箭头可折叠或展开工具栏。扩展会在本地记住大小和位置。
 
 下载并解压发布页中的 **ui-ruler.zip**。在 Chrome 或 Edge 的扩展管理页面开启开发者模式，加载包含 manifest.json 的文件夹。打开普通网页，按 **Alt + Shift + U** 启用或关闭。
 

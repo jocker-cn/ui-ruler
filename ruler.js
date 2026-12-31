@@ -16,7 +16,13 @@
     *{box-sizing:border-box;font:13px/1.55 system-ui,sans-serif;color:#f8fafc}
     section{position:absolute;inset:0;overflow:hidden}
     aside,nav{position:absolute;background:#141c30fa;border:1px solid #ffffff28;border-radius:10px;box-shadow:0 4px 18px #10182e33}
-    nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:5px;pointer-events:auto;max-width:98%;width:max-content;flex-wrap:wrap}
+    nav{position:fixed;display:flex;align-items:center;gap:.3em;padding:.4em;pointer-events:auto;max-width:calc(100vw - 20px);max-height:calc(100vh - 20px);overflow:auto;width:max-content;flex-wrap:wrap;user-select:none}
+    nav>*{font-size:inherit;white-space:nowrap}
+    nav button{padding:.38em .55em}
+    nav strong{padding:0 .6em}
+    nav .grip{cursor:grab;touch-action:none;color:#a9c2dd;letter-spacing:-.18em;padding:0 .5em;font-size:1.4em}
+    nav .grip:active{cursor:grabbing}
+    nav.compact>:not(.grip,.fold){display:none}
     strong{padding:0 9px;color:#73e9da;font-weight:650}
     button{background:none;border:none;padding:5px 8px;border-radius:6px;cursor:pointer}
     button:hover,button.active{background:#334766}
@@ -27,6 +33,13 @@
   `)
   const layer = add(root, 'section')
   const nav = add(root, 'nav')
+  const grip = add(nav,'span','⠿')
+  grip.className = 'grip'
+  const fold = add(nav,'button','‹')
+  fold.className = 'fold'
+  const minus = add(nav,'button','−')
+  const reset = add(nav,'button','100%')
+  const plus = add(nav,'button','+')
   const status = add(nav, 'strong')
   const controller = new AbortController()
   const blue = '#23354c', teal = '#00685c'
@@ -325,6 +338,11 @@
     placeLabels()
   }
   function render() {
+    grip.title = t('Drag to move','拖动菜单')
+    fold.title = t('Collapse / expand','收起或展开')
+    minus.title = t('Zoom out','缩小菜单')
+    plus.title = t('Zoom in','放大菜单')
+    reset.title = t('Reset size and position','重置大小和位置')
     frame = 0
     layer.replaceChildren()
     layer.style.cssText = ''
@@ -433,6 +451,51 @@
     schedule()
   }
   const actions = {e:language,d:()=>layerToggle('d'),s:()=>layerToggle('s'),l:()=>layerToggle('l'),a:toggleFull,u:parent,g:toggleGroup,c:clear,p:pause,h:freeze,escape:stop}
+  let position = null, scale = 100, drag
+  function placeMenu() {
+    if (nav.hidden) return
+    const r = box(nav)
+    const width = document.documentElement.clientWidth
+    const height = document.documentElement.clientHeight
+    nav.style.left = clamp(position?.x ?? (width-r.width)/2,width-r.width)+'px'
+    nav.style.top = clamp(position?.y ?? height-r.height-12,height-r.height)+'px'
+  }
+  function saveMenu() {
+    if (prefs) prefs.set({menu:{position,scale}})
+  }
+  function resizeMenu(value) {
+    scale = Math.max(70,Math.min(150,value))
+    nav.style.fontSize = 13*scale/100+'px'
+    reset.textContent = scale+'%'
+    placeMenu()
+  }
+  grip.onpointerdown = e=>{
+    if (e.button!==0) return
+    const r = box(nav)
+    drag = {dx:e.clientX-r.left,dy:e.clientY-r.top}
+    grip.setPointerCapture(e.pointerId)
+    e.preventDefault()
+  }
+  grip.onpointermove = e=>{
+    if (!drag || !grip.hasPointerCapture(e.pointerId)) return
+    position = {x:e.clientX-drag.dx,y:e.clientY-drag.dy}
+    placeMenu()
+  }
+  grip.onlostpointercapture = ()=>{
+    drag = null
+    saveMenu()
+  }
+  fold.onclick = ()=>{
+    fold.textContent = nav.classList.toggle('compact')?'›':'‹'
+    placeMenu()
+  }
+  minus.onclick = ()=>{resizeMenu(scale-10);saveMenu()}
+  plus.onclick = ()=>{resizeMenu(scale+10);saveMenu()}
+  reset.onclick = ()=>{position=null;resizeMenu(100);saveMenu()}
+  const menuObserver = new ResizeObserver(placeMenu)
+  menuObserver.observe(nav)
+  listen('resize',placeMenu)
+  controller.signal.addEventListener('abort',()=>menuObserver.disconnect())
   const captions = []
   function button(title,action) {
     const btn = add(nav,'button')
@@ -516,7 +579,11 @@
     changes.disconnect()
   })
   draw()
-  if (prefs) prefs.get('lang').then(({lang})=>{
+  if (prefs) prefs.get(['lang','menu']).then(({lang,menu})=>{
+    if (menu && host.isConnected) {
+      position = menu.position
+      resizeMenu(menu.scale)
+    }
     if (host.isConnected && lang && chinese!==(lang==='zh')) {
       chinese = lang==='zh'
       schedule()
