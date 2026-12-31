@@ -1,0 +1,11 @@
+{
+  "name": "ui-ruler",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "package": "node package.mjs"
+  },
+  "devDependencies": {
+    "fflate": "^0.8.4"
+  }
+}

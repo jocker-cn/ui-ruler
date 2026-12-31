@@ -1,4 +1,6 @@
 output/
+node_modules/
+package-lock.json
 *.zip
 安装标尺.html
 .DS_Store
