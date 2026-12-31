@@ -18,3 +18,8 @@ for (const name of names) {
 }
 writeFileSync('ui-ruler.zip', zip)
 console.log(`UI Ruler ${manifest.version} → ui-ruler.zip (${zip.length} bytes)`)
+
+if (process.argv.includes('--crx')) {
+  const { packCrx } = await import('./pack-crx.mjs')
+  packCrx(files)
+}

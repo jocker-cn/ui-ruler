@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "build": "node build.mjs",
-    "package": "node package.mjs"
+    "package": "node package.mjs",
+    "package:crx": "node package.mjs --crx"
   },
   "devDependencies": {
     "fflate": "^0.8.4"

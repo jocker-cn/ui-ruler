@@ -53,7 +53,15 @@ Load the repository root as an unpacked extension. Edit `ruler.js` or `demo.temp
 
 Run `npm install` to install the ZIP utility from your configured npm registry. Then run `npm run package` to check the scripts, rebuild the demo and create a verified `ui-ruler.zip` in the project root. The extension itself has no runtime dependencies.
 
+### Signed CRX
+
+Run `npm run package:crx` to build both ZIP and CRX3 files using Chrome. Set `CHROME_PATH` if Chrome is installed in a custom location. Keep a secure backup of `~/.ui-ruler/ui-ruler.pem`. The packer reuses this private key to keep the extension ID stable. Never distribute the key.
+
+[Chrome distribution rules](https://developer.chrome.com/docs/extensions/how-to/distribute) restrict self-hosted extensions on Windows and macOS to managed installations. For public one-click installs, submit the ZIP to the Chrome Web Store.
+
 ## 中文说明
+
+执行 `npm run package:crx` 可以同时生成 ZIP 和 CRX。请妥善备份用户目录下的 `.ui-ruler/ui-ruler.pem`，后续打包会自动复用它。请勿分享私钥。普通 Windows 和 macOS 用户无法在 Chrome 中直接拖入安装自签名 CRX。
 
 首次打包先运行 `npm install`，npm 会使用本机配置的公共或私有仓库。之后运行 `npm run package` 即可生成并校验项目根目录的 `ui-ruler.zip`。直接加载本地扩展无需安装依赖。
 
