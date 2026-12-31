@@ -22,15 +22,15 @@
     button:hover,button.active{background:#334766}
     aside{padding:10px 13px;white-space:pre-line;max-width:min(340px,95vw);overflow-wrap:anywhere;font:12px/1.7 Consolas,monospace}
     b{display:block;font-weight:650;color:#83e9df}
-    i{position:absolute;white-space:nowrap;font:600 11px/17px "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;border-radius:4px;padding:0 4px}
+    i{position:absolute;white-space:nowrap;font:700 12px/17px "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;border-radius:4px;padding:0 4px}
     [hidden]{display:none}
   `)
   const layer = add(root, 'section')
   const nav = add(root, 'nav')
   const status = add(nav, 'strong')
   const controller = new AbortController()
-  const blue = '#344764', teal = '#00675f'
-  const colors = {text:'#774181', media:'#275e92', layout:'#6741af', grid:'#245cb3'}
+  const blue = '#23354c', teal = '#00685c'
+  const colors = {text:'#76328a', media:'#14589d', layout:'#5830a6', grid:'#154eaa'}
   let dimensions = true, spacing = true, layout = false
   const prefs = globalThis.chrome?.runtime?.id && globalThis.chrome?.storage?.local
   let chinese = globalThis[key.description+'.lang']==='zh'
@@ -95,11 +95,11 @@
     const node = add(layer,'i',text)
     if (innerWidth<640) {
       if (!/Flex|Grid/.test(text)) node.textContent = text.replaceAll(' ','')
-      node.style.cssText = 'font-size:10px;padding:0 2px'
+      node.style.cssText = 'font-size:11px;padding:0 2px'
     }
-    node.style.color = color
-    node.style.boxShadow = 'inset 0 0 0 1px '+color+'55'
-    node.style.backgroundColor = 'color-mix(in srgb,'+color+' 10%, white)'
+    node.style.background = color
+    node.style.color = '#fff'
+    node.style.boxShadow = '0 0 0 1px #ffffffea,0 1px 3px #0f172a40'
     pending.push({node,cx,cy,color,owner})
   }
   function placeLabels() {
@@ -174,7 +174,7 @@
     if (caption) label(r.left+r.width/2,r.top>=20?r.top-11:r.top+10,size(r),color)
   }
   function distance(a,b,fixed,horizontal) {
-    const stroke = horizontal?"#a53d24":"#8c5200"
+    const stroke = horizontal?"#ac331e":"#805000"
     if (b-a < 0.01) return
     if (horizontal) {
       rect(a,fixed,b-a,1,'background:'+stroke)

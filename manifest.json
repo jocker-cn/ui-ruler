@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "UI Ruler",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Inspect sizes, gaps and CSS layouts with screenshot-ready overlays. Press H for controls or E for English / 中文.",
   "permissions": [
     "activeTab",
